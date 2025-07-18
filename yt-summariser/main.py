@@ -4,15 +4,15 @@ import google.generativeai as genai
 from youtube_transcript_api import YouTubeTranscriptApi, TranscriptsDisabled, VideoUnavailable
 from dotenv import load_dotenv
 
-# ✅ Load environment variables
+
 load_dotenv()
 api_key = os.getenv("GEMINI_API_KEY")
 
-# ✅ Configure Gemini
+
 genai.configure(api_key=api_key)
 model = genai.GenerativeModel("gemini-1.5-flash")
 
-# ✅ Functions
+
 def get_transcript(video_id):
     try:
         transcript = YouTubeTranscriptApi.get_transcript(video_id)
@@ -26,7 +26,7 @@ def get_transcript(video_id):
 
 def summarize_with_gemini(text):
     if len(text) > 10000:
-        text = text[:10000]  # Trim to Gemini's input limit
+        text = text[:10000]  
     prompt = f"Summarize this YouTube video transcript:\n\n{text}"
     try:
         response = model.generate_content(prompt)
@@ -34,9 +34,9 @@ def summarize_with_gemini(text):
     except Exception as e:
         return f"❌ Error during summarization: {e}"
 
-# ✅ Streamlit UI
+
 st.set_page_config(page_title="YouTube Video Summarizer", layout="centered")
-st.title("📺 YouTube Video Summarizer with Gemini")
+st.title("📺 YouTube Video Summarizer ")
 
 video_url = st.text_input("Enter YouTube Video URL ")
 
