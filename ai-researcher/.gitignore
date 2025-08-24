@@ -1,0 +1,17 @@
+# Environment
+.env
+*.python-version
+
+# Output files
+output/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Binaries
+tectonic.exe
+*.zip
+
+# Lock files (optional if reproducibility not needed)
+uv.lock
